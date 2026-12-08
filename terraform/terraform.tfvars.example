@@ -1,0 +1,23 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your own zone. Values below are examples:
+# 192.0.2.10 is from the TEST-NET-1 documentation range and example.com is a reserved domain.
+zone_id = "REPLACE_WITH_YOUR_ZONE_ID"
+
+records = {
+  api = {
+    name    = "api.example.com"
+    type    = "A"
+    content = "192.0.2.10"
+    proxied = true
+  }
+  www = {
+    name    = "www.example.com"
+    type    = "CNAME"
+    content = "example.com"
+    proxied = true
+  }
+  spf = {
+    name    = "example.com"
+    type    = "TXT"
+    content = "v=spf1 -all"
+  }
+}

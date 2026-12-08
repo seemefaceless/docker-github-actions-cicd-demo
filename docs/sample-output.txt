@@ -1,0 +1,12 @@
+$ curl -s localhost:8000/health
+{"status":"ok","version":"local"}
+$ curl -s localhost:8000/ready
+{"status":"ready","store":"postgres"}
+$ curl -s -X POST localhost:8000/items -H "content-type: application/json" -d '{"sku":"MUG-001","name":"Harbor Lane mug","quantity":24}'
+{"sku":"MUG-001","name":"Harbor Lane mug","quantity":24}
+$ curl -s -X POST localhost:8000/items/MUG-001/adjust -H "content-type: application/json" -d '{"delta":-4}'
+{"sku":"MUG-001","name":"Harbor Lane mug","quantity":20}
+$ curl -s -o /dev/null -w "%{http_code}\n" -X POST localhost:8000/items/MUG-001/adjust -H "content-type: application/json" -d '{"delta":-100}'
+409
+$ curl -s localhost:8000/items
+[{"sku":"MUG-001","name":"Harbor Lane mug","quantity":20}]
